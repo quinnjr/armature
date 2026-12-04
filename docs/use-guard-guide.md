@@ -524,7 +524,7 @@ impl Guard for IpAllowlistGuard {
 ### Time-Based Guard
 
 ```rust
-use chrono::{Local, Timelike};
+use time::OffsetDateTime;
 
 pub struct BusinessHoursGuard;
 
@@ -537,7 +537,9 @@ impl Default for BusinessHoursGuard {
 #[async_trait]
 impl Guard for BusinessHoursGuard {
     async fn can_activate(&self, _context: &GuardContext) -> Result<bool, Error> {
-        let now = Local::now();
+        // Local time; falls back to UTC when the local offset cannot be
+        // determined (e.g. in a multi-threaded process on Unix).
+        let now = OffsetDateTime::now_local().unwrap_or_else(|_| OffsetDateTime::now_utc());
         let hour = now.hour();
 
         // Allow access only during business hours (9 AM - 5 PM)

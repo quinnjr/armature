@@ -167,10 +167,11 @@ queue.enqueue_job(urgent_job).await?;
 ### Schedule for Later
 
 ```rust
-use chrono::{Utc, Duration};
+use std::time::Duration;
+use time::OffsetDateTime;
 
-// Schedule for a specific time
-let scheduled_time = Utc::now() + Duration::hours(2);
+// Schedule for a specific time (an OffsetDateTime; stored as UTC)
+let scheduled_time = OffsetDateTime::now_utc() + Duration::from_secs(2 * 3600);
 let job = Job::new(
     "default",
     "send_reminder",
@@ -179,12 +180,12 @@ let job = Job::new(
 
 queue.enqueue_job(job).await?;
 
-// Schedule after a delay
+// Schedule after a delay (a std::time::Duration)
 let job = Job::new(
     "default",
     "cleanup_temp_files",
     serde_json::json!({})
-).schedule_after(Duration::minutes(30));
+).schedule_after(Duration::from_secs(30 * 60));
 
 queue.enqueue_job(job).await?;
 ```

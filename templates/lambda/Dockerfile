@@ -12,11 +12,11 @@
 # -----------------------------------------------------------------------------
 # Stage 1: Builder - Build with cargo-lambda
 # -----------------------------------------------------------------------------
-# Base images are pinned by exact tag AND digest (Rust 1.99.1 >= the 1.94.1
+# Base images are pinned by exact tag AND digest (Rust 1.100.1 >= the 1.100
 # MSRV on Alpine 3.24; the Lambda provided:al2023 runtime). The Lambda base
 # image is published under a floating tag, so the digest is what makes the
 # build reproducible; Dependabot's "docker" ecosystem proposes bumps.
-FROM rust:1.99.1-alpine3.24@sha256:557a94c82b485a14b569120e00867267108c734efe33f10cc31ca0cd5dd1eca9 AS builder
+FROM rust:1.100.1-alpine3.24@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915 AS builder
 
 WORKDIR /app
 

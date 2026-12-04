@@ -231,12 +231,14 @@ For simpler cases, use `CustomGuard`:
 
 ```rust
 use armature::{CustomGuard, GuardContext, Error};
-use chrono::Datelike;
+use time::{OffsetDateTime, Weekday};
 
 let guard = CustomGuard::new(|_context: &GuardContext| {
-    // Only allow requests on weekdays
-    let weekday = chrono::Local::now().weekday();
-    if weekday == chrono::Weekday::Sat || weekday == chrono::Weekday::Sun {
+    // Only allow requests on weekdays (local time; falls back to UTC when the
+    // local offset cannot be determined, e.g. in a multi-threaded process on Unix)
+    let now = OffsetDateTime::now_local().unwrap_or_else(|_| OffsetDateTime::now_utc());
+    let weekday = now.weekday();
+    if weekday == Weekday::Saturday || weekday == Weekday::Sunday {
         Err(Error::Forbidden("Service only available on weekdays".to_string()))
     } else {
         Ok(true)

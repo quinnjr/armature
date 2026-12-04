@@ -241,7 +241,10 @@ fn handle_error(error: Error) -> HttpResponse {
         error: error.http_status().reason().to_string(),
         // Client-safe: generic for 5xx and deserialization errors
         message: error.client_message(),
-        timestamp: chrono::Utc::now().to_rfc3339(),
+        // Formatting the current UTC time as RFC 3339 cannot fail.
+        timestamp: time::OffsetDateTime::now_utc()
+            .format(&time::format_description::well_known::Rfc3339)
+            .unwrap_or_default(),
     };
 
     HttpResponse::new(status)

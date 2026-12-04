@@ -26,11 +26,11 @@ function readField(field: string, fallback: string): string {
 }
 
 /** Version of the `armature-framework` facade crate. */
-export const FRAMEWORK_VERSION = readField('version', '0.9.0');
+export const FRAMEWORK_VERSION = readField('version', '0.10.0');
 
 /**
  * Cargo requirement for depending on the facade. Pre-1.0 the minor version is
- * the compatibility boundary, so `0.9.0` becomes `"0.9"`.
+ * the compatibility boundary, so `0.10.0` becomes `"0.10"`.
  */
 export const DEPENDENCY_REQ = FRAMEWORK_VERSION.split('.').slice(0, 2).join('.');
 
@@ -42,7 +42,7 @@ export const DEPENDENCY_REQ = FRAMEWORK_VERSION.split('.').slice(0, 2).join('.')
 export const DEPENDENCY_LINE = `armature = { package = "armature-framework", version = "${DEPENDENCY_REQ}" }`;
 
 /** Minimum supported Rust version. */
-export const MSRV = readField('rust-version', '1.94.1');
+export const MSRV = readField('rust-version', '1.100');
 
 /** Rust edition the framework targets. */
 export const RUST_EDITION = readField('edition', '2024');

@@ -19,7 +19,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-armature-seaorm = "0.3"
+armature-seaorm = "0.5"
 ```
 
 ### Feature Flags
@@ -27,16 +27,16 @@ armature-seaorm = "0.3"
 ```toml
 [dependencies]
 # PostgreSQL with Tokio + Rustls (default)
-armature-seaorm = "0.3"
+armature-seaorm = "0.5"
 
 # MySQL
-armature-seaorm = { version = "0.3", default-features = false, features = ["runtime-tokio-rustls", "sqlx-mysql"] }
+armature-seaorm = { version = "0.5", default-features = false, features = ["runtime-tokio-rustls", "sqlx-mysql"] }
 
 # SQLite
-armature-seaorm = { version = "0.3", default-features = false, features = ["runtime-tokio-rustls", "sqlx-sqlite"] }
+armature-seaorm = { version = "0.5", default-features = false, features = ["runtime-tokio-rustls", "sqlx-sqlite"] }
 
 # With extra features
-armature-seaorm = { version = "0.3", features = ["with-json", "with-chrono", "with-uuid"] }
+armature-seaorm = { version = "0.5", features = ["with-json", "with-time", "with-uuid"] }
 ```
 
 Available features:
@@ -45,8 +45,11 @@ Available features:
 - `sqlx-mysql` - MySQL
 - `sqlx-sqlite` - SQLite
 - `with-json` - JSON column support
-- `with-chrono` - Chrono datetime support
+- `with-time` - Date/time columns as `time` types (`OffsetDateTime`, `PrimitiveDateTime`, `Date`, `Time`); recommended
+- `with-chrono` - Date/time columns as `chrono` types; opt-in, kept for existing schemas only (chrono is unmaintained, RUSTSEC-2026-0543)
 - `with-uuid` - UUID support
+- `with-rust_decimal` - `rust_decimal::Decimal` support
+- `with-bigdecimal` - `bigdecimal::BigDecimal` support
 - `mock` - Mock database for testing
 - `debug-print` - Print SQL queries
 
@@ -131,7 +134,10 @@ pub struct Model {
     pub id: i32,
     pub name: String,
     pub email: String,
-    pub created_at: DateTimeUtc,
+    // `with-time` feature: `TimeDateTimeWithTimeZone` is `time::OffsetDateTime`.
+    // Serialised as an RFC 3339 string (needs `time`'s `serde-well-known` feature).
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: TimeDateTimeWithTimeZone,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

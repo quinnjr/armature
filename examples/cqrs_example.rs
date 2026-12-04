@@ -78,7 +78,9 @@ impl CommandHandler<CreateUserCommand> for CreateUserHandler {
             id: user_id.clone(),
             email: command.email.clone(),
             name: command.name,
-            created_at: chrono::Utc::now().to_rfc3339(),
+            created_at: time::OffsetDateTime::now_utc()
+                .format(&time::format_description::well_known::Rfc3339)
+                .expect("the current time always formats as RFC 3339"),
         };
 
         // Store (write model)
