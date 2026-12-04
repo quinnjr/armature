@@ -772,8 +772,12 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@671164c891d3e20f5b8ece04798d0154d1262d65 # cargo-llvm-cov
+      # armature-proc-macro's compile-fail UI test snapshots rustc notes that
+      # point into armature-validation's source as `$CARGO/...` (crates.io).
+      # In this workspace [patch.crates-io] makes it `$WORKSPACE/...`, so the
+      # snapshot cannot match here; the crate's own CI runs it.
       - name: Generate coverage
-        run: cargo llvm-cov --features full-with-saml --workspace --lcov --output-path lcov.info
+        run: cargo llvm-cov --features full-with-saml --workspace --lcov --output-path lcov.info -- --skip validate_derive_rejects_bad_attributes
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
