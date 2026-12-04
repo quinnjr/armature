@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The `messaging` features now re-export `armature_messaging`, like every other optional crate. They used to compile the crate without exposing it, which cargo 1.100 reports as an unused dependency.
+
 ### Changed
 
 - **Breaking (workspace MSRV): minimum supported Rust raised from `1.94.1` to `1.100`.** `[workspace.package].rust-version`, the umbrella `[package].rust-version`, every member crate's `rust-version` and the project templates' `rust-version` are now `1.100`; the CI `MSRV Check` job (and each member repository's MSRV job) runs on the `1.100.0` toolchain. Docker base images in `docker/`, `templates/` and the docs move from Rust `1.99.1` to `1.100.1` (re-pinned by digest), since a `1.99` toolchain can no longer build a crate that declares `rust-version = "1.100"`.
