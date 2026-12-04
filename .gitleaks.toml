@@ -186,3 +186,28 @@ description = "Generated build output of the docs site (rendered copies of docs/
 paths = [
   '''(^|/)web/dist/''',
 ]
+
+# -----------------------------------------------------------------------------
+# "hunter2" test fixtures: armature-core's body-log redaction test and
+# armature-validation's tests assert this fake password never reaches a log
+# line or a validation error.
+# -----------------------------------------------------------------------------
+[[allowlists]]
+description = "Fake hunter2 passwords in redaction / no-echo tests"
+regexTarget = "line"
+paths = [
+  '''^src/middleware\.rs$''',
+  '''^src/validators\.rs$''',
+  '''^tests/derive_validate\.rs$''',
+]
+regexes = [
+  '''"password":"hunter2(-is-long|-SECRET)?"''',
+  '''let secret = "hunter2-SECRET"''',
+]
+
+# docs/guards-interceptors.md shows a request with a token that fails
+# verification; the literal says so.
+[[allowlists]]
+description = "Placeholder bearer token in the guards guide"
+regexTarget = "match"
+regexes = ['''not-a-real-jwt''']
