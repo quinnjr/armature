@@ -2,9 +2,9 @@
 
 use armature::prelude::*;
 use async_graphql::ID;
-use chrono::Utc;
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
+use time::OffsetDateTime;
 
 use crate::schema::{Book, CreateBookInput};
 
@@ -33,7 +33,7 @@ impl BookService {
                 isbn: Some("978-1718500440".to_string()),
                 published_year: Some(2019),
                 author_id: "1".to_string(),
-                created_at: Utc::now(),
+                created_at: OffsetDateTime::now_utc(),
             },
             Book {
                 id: ID::from("2"),
@@ -42,7 +42,7 @@ impl BookService {
                 isbn: Some("978-1234567890".to_string()),
                 published_year: Some(2022),
                 author_id: "1".to_string(),
-                created_at: Utc::now(),
+                created_at: OffsetDateTime::now_utc(),
             },
             Book {
                 id: ID::from("3"),
@@ -51,7 +51,7 @@ impl BookService {
                 isbn: Some("978-1617295683".to_string()),
                 published_year: Some(2021),
                 author_id: "2".to_string(),
-                created_at: Utc::now(),
+                created_at: OffsetDateTime::now_utc(),
             },
         ];
 
@@ -108,7 +108,7 @@ impl BookService {
             isbn: input.isbn,
             published_year: input.published_year,
             author_id: input.author_id,
-            created_at: Utc::now(),
+            created_at: OffsetDateTime::now_utc(),
         };
 
         self.books.write().unwrap().insert(id, book.clone());

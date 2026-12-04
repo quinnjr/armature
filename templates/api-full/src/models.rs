@@ -1,8 +1,8 @@
 //! Data models
 
 use armature::armature_validation::{self, IsEmail, MinLength, NotEmpty, Validate};
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 // =============================================================================
@@ -17,8 +17,10 @@ pub struct User {
     pub password_hash: String,
     pub name: String,
     pub role: UserRole,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339")]
+    pub updated_at: OffsetDateTime,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -41,7 +43,8 @@ pub struct UserResponse {
     pub email: String,
     pub name: String,
     pub role: UserRole,
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
 }
 
 impl From<&User> for UserResponse {
@@ -186,7 +189,8 @@ impl<T> ApiResponse<T> {
 pub struct HealthResponse {
     pub status: String,
     pub version: String,
-    pub timestamp: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub timestamp: OffsetDateTime,
     pub uptime_seconds: u64,
 }
 
@@ -209,7 +213,11 @@ impl Validate for LoginRequest {
             errors.push(e);
         }
 
-        if errors.is_empty() { Ok(()) } else { Err(errors) }
+        if errors.is_empty() {
+            Ok(())
+        } else {
+            Err(errors)
+        }
     }
 }
 
@@ -233,7 +241,11 @@ impl Validate for RegisterRequest {
             errors.push(e);
         }
 
-        if errors.is_empty() { Ok(()) } else { Err(errors) }
+        if errors.is_empty() {
+            Ok(())
+        } else {
+            Err(errors)
+        }
     }
 }
 
@@ -256,4 +268,3 @@ impl From<armature_validation::ValidationError> for ValidationError {
         }
     }
 }
-

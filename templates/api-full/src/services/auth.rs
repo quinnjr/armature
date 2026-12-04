@@ -6,8 +6,9 @@
 use crate::models::{TokenClaims, User};
 use armature::armature_auth::{PasswordHasher, PasswordVerifier};
 use armature::armature_jwt::{JwtConfig, JwtError, JwtManager};
-use chrono::{Duration, Utc};
 use std::sync::OnceLock;
+use std::time::Duration;
+use time::OffsetDateTime;
 
 pub struct AuthService {
     jwt_manager: JwtManager,
@@ -74,15 +75,15 @@ impl AuthService {
 
     /// Generate a signed JWT for a user.
     pub fn generate_token(&self, user: &User) -> Result<String, String> {
-        let now = Utc::now();
-        let exp = now + Duration::seconds(self.token_expiry_secs as i64);
+        let now = OffsetDateTime::now_utc();
+        let exp = now + Duration::from_secs(self.token_expiry_secs);
 
         let claims = TokenClaims {
             sub: user.id.to_string(),
             email: user.email.clone(),
             role: user.role,
-            iat: now.timestamp() as usize,
-            exp: exp.timestamp() as usize,
+            iat: now.unix_timestamp() as usize,
+            exp: exp.unix_timestamp() as usize,
         };
 
         self.jwt_manager.sign(&claims).map_err(|e| e.to_string())

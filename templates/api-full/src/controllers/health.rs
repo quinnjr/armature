@@ -3,9 +3,9 @@
 use crate::models::HealthResponse;
 use crate::services::{get_auth_service, get_user_service};
 use armature::prelude::*;
-use chrono::Utc;
 use std::sync::OnceLock;
 use std::time::Instant;
+use time::OffsetDateTime;
 
 static START_TIME: OnceLock<Instant> = OnceLock::new();
 
@@ -23,7 +23,7 @@ impl HealthController {
         let response = HealthResponse {
             status: "healthy".to_string(),
             version: env!("CARGO_PKG_VERSION").to_string(),
-            timestamp: Utc::now(),
+            timestamp: OffsetDateTime::now_utc(),
             uptime_seconds: uptime,
         };
 

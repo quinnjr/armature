@@ -502,14 +502,17 @@ any client can forge the token payload.
 
 ```rust
 use armature_audit::*;
-use chrono::Duration;
+use std::time::Duration;
 
 // Keep logs for 90 days
 let policy = RetentionPolicy::days(90);
 
 // Keep logs for 30 days, cleanup hourly
 let policy = RetentionPolicy::days(30)
-    .cleanup_interval(std::time::Duration::from_secs(3600));
+    .cleanup_interval(Duration::from_secs(3600));
+
+// Any max age, as a std::time::Duration
+let policy = RetentionPolicy::new(Duration::from_secs(14 * 24 * 3600));
 
 // Keep logs for 7 days
 let policy = RetentionPolicy::days(7);
@@ -841,7 +844,8 @@ let logger = AuditLogger::builder()
 ### Example 5: Retention Policy
 
 ```rust
-use chrono::Duration;
+use armature_audit::*;
+use std::sync::Arc;
 
 let backend = Arc::new(MemoryBackend::new());
 let policy = RetentionPolicy::days(90);

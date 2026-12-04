@@ -250,7 +250,7 @@ pub struct User {
     pub id: i32,
     pub name: String,
     pub email: String,
-    pub created_at: chrono::NaiveDateTime,
+    pub created_at: time::PrimitiveDateTime,
 }
 
 #[derive(Insertable, Deserialize)]
@@ -259,6 +259,16 @@ pub struct NewUser<'a> {
     pub name: &'a str,
     pub email: &'a str,
 }
+```
+
+`Timestamp` columns map to `time::PrimitiveDateTime` (and `Timestamptz` to
+`time::OffsetDateTime`). Enable Diesel's `time` feature, and `time`'s `serde`
+feature for the `Serialize` derive:
+
+```toml
+[dependencies]
+diesel = { version = "2.3", features = ["time"] }
+time = { version = "0.3.47", features = ["serde"] }
 ```
 
 ## Queries

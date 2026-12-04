@@ -74,7 +74,7 @@ let jwt_manager = JwtManager::new(JwtConfig::new(secret)?)?;
 let token = jwt_manager.sign(&serde_json::json!({
     "sub": user.id,
     "roles": user.roles,
-    "exp": chrono::Utc::now().timestamp() + 900,
+    "exp": time::OffsetDateTime::now_utc().unix_timestamp() + 900,
 }))?;
 
 // Client sends the token with each request:

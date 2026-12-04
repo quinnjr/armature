@@ -2,9 +2,9 @@
 
 use armature::prelude::*;
 use async_graphql::ID;
-use chrono::Utc;
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
+use time::OffsetDateTime;
 
 use crate::schema::{CreateUserInput, User, UserRole};
 
@@ -31,21 +31,21 @@ impl UserService {
                 name: "Alice Johnson".to_string(),
                 email: "alice@example.com".to_string(),
                 role: UserRole::Admin,
-                created_at: Utc::now(),
+                created_at: OffsetDateTime::now_utc(),
             },
             User {
                 id: ID::from("2"),
                 name: "Bob Smith".to_string(),
                 email: "bob@example.com".to_string(),
                 role: UserRole::User,
-                created_at: Utc::now(),
+                created_at: OffsetDateTime::now_utc(),
             },
             User {
                 id: ID::from("3"),
                 name: "Charlie Brown".to_string(),
                 email: "charlie@example.com".to_string(),
                 role: UserRole::User,
-                created_at: Utc::now(),
+                created_at: OffsetDateTime::now_utc(),
             },
         ];
 
@@ -87,7 +87,7 @@ impl UserService {
             name: input.name,
             email: input.email,
             role: input.role.unwrap_or_default(),
-            created_at: Utc::now(),
+            created_at: OffsetDateTime::now_utc(),
         };
 
         self.users.write().unwrap().insert(id, user.clone());
