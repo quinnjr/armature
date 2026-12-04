@@ -203,7 +203,7 @@ jobs:
       - name: Install SAML system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           components: clippy
@@ -266,7 +266,7 @@ jobs:
       - name: Install SAML system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable
@@ -527,7 +527,7 @@ jobs:
       - name: Install SAML system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable
@@ -567,7 +567,7 @@ jobs:
       - name: Install SAML system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable
@@ -764,7 +764,7 @@ jobs:
       - name: Install SAML system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           components: llvm-tools-preview
@@ -772,8 +772,12 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@671164c891d3e20f5b8ece04798d0154d1262d65 # cargo-llvm-cov
+      # armature-proc-macro's compile-fail UI test snapshots rustc notes that
+      # point into armature-validation's source as `$CARGO/...` (crates.io).
+      # In this workspace [patch.crates-io] makes it `$WORKSPACE/...`, so the
+      # snapshot cannot match here; the crate's own CI runs it.
       - name: Generate coverage
-        run: cargo llvm-cov --features full-with-saml --workspace --lcov --output-path lcov.info
+        run: cargo llvm-cov --features full-with-saml --workspace --lcov --output-path lcov.info -- --skip validate_derive_rejects_bad_attributes
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
@@ -954,7 +958,7 @@ jobs:
   # ============================================================================
 
   msrv:
-    name: MSRV Check (1.94.1)
+    name: MSRV Check (1.100)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -967,10 +971,10 @@ jobs:
       - name: Install SAML and librdkafka system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl libssl-dev libcurl4-openssl-dev pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev libssl-dev libcurl4-openssl-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
-          toolchain: 1.94.1
+          toolchain: 1.100.0
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
       - name: Check MSRV
         run: |
@@ -1001,7 +1005,7 @@ jobs:
       - name: Install SAML system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxmlsec1-dev libxmlsec1-openssl pkg-config
+          sudo apt-get install -y libxml2-dev libxmlsec1-dev pkg-config
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable

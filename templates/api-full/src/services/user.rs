@@ -1,9 +1,9 @@
 //! User service
 
 use crate::models::{User, UserRole};
-use chrono::Utc;
 use std::collections::HashMap;
 use std::sync::{OnceLock, RwLock};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 pub struct UserService {
@@ -48,7 +48,7 @@ impl UserService {
         role: UserRole,
     ) -> User {
         let id = Uuid::new_v4();
-        let now = Utc::now();
+        let now = OffsetDateTime::now_utc();
 
         let user = User {
             id,
@@ -71,7 +71,7 @@ impl UserService {
             if let Some(n) = name {
                 user.name = n;
             }
-            user.updated_at = Utc::now();
+            user.updated_at = OffsetDateTime::now_utc();
             return Some(user.clone());
         }
 

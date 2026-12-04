@@ -63,7 +63,7 @@ armature-ferron = { version = "0.3", features = ["rustls"] }
 ### System Requirements
 
 - **Ferron**: Install from [ferron.sh](https://ferron.sh) for process management features
-- **Rust**: 1.94.1 or later
+- **Rust**: 1.100 or later
 
 ## Quick Start
 
@@ -469,7 +469,7 @@ let healthy_urls = registry.get_healthy_urls("api-service").await;
 
 ```rust
 use std::sync::Arc;
-use chrono::Duration;
+use std::time::Duration;
 
 let registry = Arc::new(ServiceRegistry::new());
 
@@ -478,8 +478,8 @@ registry.heartbeat("api-service", &instance_id).await?;
 
 // Start background cleanup (removes stale instances)
 let cleanup_handle = registry.clone().start_cleanup(
-    std::time::Duration::from_secs(60),  // Check every 60 seconds
-    Duration::seconds(300),               // Remove after 5 minutes of no heartbeat
+    Duration::from_secs(60),   // Check every 60 seconds
+    Duration::from_secs(300),  // Remove after 5 minutes of no heartbeat
 );
 ```
 

@@ -1,8 +1,8 @@
 //! GraphQL types
 
 use async_graphql::{Enum, ID, InputObject, SimpleObject};
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 
 // =============================================================================
 // User Types
@@ -15,7 +15,8 @@ pub struct User {
     pub name: String,
     pub email: String,
     pub role: UserRole,
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
 }
 
 /// User role enum
@@ -45,7 +46,8 @@ pub struct Book {
     pub isbn: Option<String>,
     pub published_year: Option<i32>,
     pub author_id: String,
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
 }
 
 // =============================================================================

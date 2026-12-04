@@ -72,6 +72,9 @@ pub use armature_compression;
 #[cfg(feature = "webhooks")]
 pub use armature_webhooks;
 
+#[cfg(feature = "messaging")]
+pub use armature_messaging;
+
 // Prelude for common imports
 pub mod prelude {
     pub use crate::{

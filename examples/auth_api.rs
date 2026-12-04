@@ -216,7 +216,7 @@ impl AuthenticationService {
             return Err("Invalid credentials".to_string());
         }
 
-        let now = chrono::Utc::now().timestamp();
+        let now = time::OffsetDateTime::now_utc().unix_timestamp();
         let claims = UserClaims {
             sub: user.id.to_string(),
             email: user.email.clone(),

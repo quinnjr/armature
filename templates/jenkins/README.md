@@ -86,7 +86,7 @@ cp templates/jenkins/Jenkinsfile ./Jenkinsfile
 ```groovy
 agent {
     docker {
-        image 'rust:1.85-alpine'  // Change version here
+        image 'rust:1.100-alpine'  // Change version here
     }
 }
 ```

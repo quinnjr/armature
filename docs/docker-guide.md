@@ -23,7 +23,7 @@ Docker provides consistent deployment environments for Armature applications. Be
 ## Basic Dockerfile
 
 ```dockerfile
-FROM rust:1.99.1-slim-trixie AS builder
+FROM rust:1.100.1-slim-trixie AS builder
 
 WORKDIR /app
 COPY . .
@@ -47,20 +47,20 @@ CMD ["my-api"]
 ```
 
 Armature is rustls-only, so the runtime image needs `ca-certificates` but no
-OpenSSL. Any Rust image at or above the 1.94.1 MSRV works.
+OpenSSL. Any Rust image at or above the 1.100 MSRV works.
 
 ## Multi-Stage Build
 
 Optimized Dockerfile with caching for faster builds:
 
 This mirrors the Dockerfile `armature new` generates. Pin base images by tag
-**and** digest (`FROM rust:1.99.1-slim-trixie@sha256:...`); get the digest with
+**and** digest (`FROM rust:1.100.1-slim-trixie@sha256:...`); get the digest with
 `docker buildx imagetools inspect <image>:<tag>` and let Dependabot's `docker`
 ecosystem propose bumps. Never use `latest`.
 
 ```dockerfile
 # Stage 1: Build dependencies
-FROM rust:1.99.1-slim-trixie AS builder
+FROM rust:1.100.1-slim-trixie AS builder
 
 WORKDIR /app
 
@@ -232,7 +232,7 @@ Separate build and runtime stages for smaller images:
 
 ```dockerfile
 # Build stage
-FROM rust:1.99.1-slim-trixie AS builder
+FROM rust:1.100.1-slim-trixie AS builder
 # ... build steps
 
 # Runtime stage
@@ -298,7 +298,7 @@ Copy `Cargo.toml` and `Cargo.lock` first, then build deps before copying source.
 
 ```dockerfile
 # Dockerfile.dev
-FROM rust:1.99.1-slim-trixie
+FROM rust:1.100.1-slim-trixie
 
 RUN cargo install cargo-watch --locked
 
@@ -328,7 +328,7 @@ COPY web/ ./
 RUN npm run build
 
 # Build backend
-FROM rust:1.99.1-slim-trixie AS backend
+FROM rust:1.100.1-slim-trixie AS backend
 WORKDIR /app
 COPY . .
 RUN cargo build --release --locked

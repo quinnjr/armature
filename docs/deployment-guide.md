@@ -181,9 +181,12 @@ impl HealthController {
     #[get("/health")]
     async fn health() -> Result<HttpResponse, Error> {
         // Check dependencies
+        let timestamp = time::OffsetDateTime::now_utc()
+            .format(&time::format_description::well_known::Rfc3339)
+            .map_err(|e| Error::Internal(e.to_string()))?;
         HttpResponse::json(&serde_json::json!({
             "status": "healthy",
-            "timestamp": chrono::Utc::now().to_rfc3339()
+            "timestamp": timestamp
         }))
     }
 

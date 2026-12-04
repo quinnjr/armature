@@ -93,7 +93,9 @@ impl BroadcastService {
             id,
             username,
             content,
-            timestamp: chrono::Utc::now().to_rfc3339(),
+            timestamp: time::OffsetDateTime::now_utc()
+                .format(&time::format_description::well_known::Rfc3339)
+                .expect("the current time always formats as RFC 3339"),
             room,
         };
 
@@ -371,7 +373,10 @@ impl EventsController {
     async fn heartbeat() -> Result<HttpResponse, Error> {
         let event = ServerSentEvent::with_event(
             "heartbeat".to_string(),
-            serde_json::json!({ "server_time": chrono::Utc::now().to_rfc3339() }).to_string(),
+            serde_json::json!({ "server_time": time::OffsetDateTime::now_utc()
+                .format(&time::format_description::well_known::Rfc3339)
+                .expect("the current time always formats as RFC 3339") })
+            .to_string(),
         );
 
         Ok(HttpResponse::ok()
