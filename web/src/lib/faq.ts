@@ -50,7 +50,7 @@ export const faqs: FaqEntry[] = [
   {
     question: 'What Rust version does Armature require?',
     answer:
-      'Armature targets the Rust 2024 edition with a minimum supported Rust version of 1.94.1. Async support is built on Tokio and Hyper.',
+      'Armature targets the Rust 2024 edition with a minimum supported Rust version of 1.100. Async support is built on Tokio and Hyper.',
   },
   {
     question: 'How is Armature licensed?',

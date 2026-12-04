@@ -13,13 +13,13 @@ ARG SERVICE_NAME=service
 #   docker/observability/Dockerfile.api
 #
 # Base images are pinned by exact tag AND digest (cargo-chef 0.1.78, Rust
-# 1.99.1 >= the 1.94.1 MSRV, Alpine 3.24), so a re-pushed tag cannot change
+# 1.100.1 >= the 1.100 MSRV, Alpine 3.24), so a re-pushed tag cannot change
 # what gets built. Dependabot (docker ecosystem) proposes digest bumps.
 
 # ==================================================
 # Stage 1: Chef - base image with cargo-chef installed
 # ==================================================
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.99.1-alpine3.24@sha256:c48fa69aff194617af79ddc9473a58b946068012721979a9aef9c3e1466ccbd8 AS chef
+FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.24@sha256:315132933502dc191eeb673883ed3d8ea89828d03f614c60b4fd7c1044c24620 AS chef
 WORKDIR /app
 
 # ==================================================

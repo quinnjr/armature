@@ -63,7 +63,7 @@ armature-ferron = { version = "0.3", features = ["rustls"] }
 ### System Requirements
 
 - **Ferron**: Install from [ferron.sh](https://ferron.sh) for process management features
-- **Rust**: 1.94.1 or later
+- **Rust**: 1.100 or later
 
 ## Quick Start
 

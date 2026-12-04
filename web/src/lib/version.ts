@@ -42,7 +42,7 @@ export const DEPENDENCY_REQ = FRAMEWORK_VERSION.split('.').slice(0, 2).join('.')
 export const DEPENDENCY_LINE = `armature = { package = "armature-framework", version = "${DEPENDENCY_REQ}" }`;
 
 /** Minimum supported Rust version. */
-export const MSRV = readField('rust-version', '1.94.1');
+export const MSRV = readField('rust-version', '1.100');
 
 /** Rust edition the framework targets. */
 export const RUST_EDITION = readField('edition', '2024');

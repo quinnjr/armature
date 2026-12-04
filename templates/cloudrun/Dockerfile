@@ -13,9 +13,9 @@
 # Stage 1: Chef - Prepare dependency recipe
 # -----------------------------------------------------------------------------
 # Base images are pinned by exact tag AND digest: cargo-chef 0.1.78 on Rust
-# 1.99.1 (>= the 1.94.1 MSRV), Alpine 3.24 and distroless static Debian 13.
+# 1.100.1 (>= the 1.100 MSRV), Alpine 3.24 and distroless static Debian 13.
 # Dependabot's "docker" ecosystem proposes digest bumps.
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.99.1-alpine3.24@sha256:c48fa69aff194617af79ddc9473a58b946068012721979a9aef9c3e1466ccbd8 AS chef
+FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.24@sha256:315132933502dc191eeb673883ed3d8ea89828d03f614c60b4fd7c1044c24620 AS chef
 WORKDIR /app
 
 # -----------------------------------------------------------------------------

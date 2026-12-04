@@ -2,7 +2,7 @@
 name = "graphql-api"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.94.1"
+rust-version = "1.100"
 
 # Mark this as a standalone project (not part of workspace)
 [workspace]

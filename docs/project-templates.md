@@ -407,12 +407,12 @@ Always include health endpoints for container orchestration:
 ### 5. Docker Best Practices
 
 Use multi-stage builds with base images pinned by tag **and** digest, and run
-as a non-root user. The template Dockerfiles use `cargo-chef` on Rust 1.99.1
-(at or above the 1.94.1 MSRV) and a minimal runtime image without `curl`:
+as a non-root user. The template Dockerfiles use `cargo-chef` on Rust 1.100.1
+(at or above the 1.100 MSRV) and a minimal runtime image without `curl`:
 
 ```dockerfile
 # Build stage (pin the digest: docker buildx imagetools inspect <image>:<tag>)
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.99.1-alpine3.24@sha256:<digest> AS chef
+FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.24@sha256:<digest> AS chef
 # ... cargo chef cook, cargo build --release --locked ...
 
 # Runtime stage

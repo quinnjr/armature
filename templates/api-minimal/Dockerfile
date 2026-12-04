@@ -13,10 +13,10 @@
 # Stage 1: Chef - Prepare dependency recipe
 # -----------------------------------------------------------------------------
 # Base images are pinned by exact tag AND digest: cargo-chef 0.1.78 on Rust
-# 1.99.1 (>= this template's 1.94.1 MSRV) and Alpine 3.24, so a re-pushed tag
+# 1.100.1 (>= this template's 1.100 MSRV) and Alpine 3.24, so a re-pushed tag
 # cannot silently change what you build. Bump both together (Dependabot's
 # "docker" ecosystem does this for you).
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.99.1-alpine3.24@sha256:c48fa69aff194617af79ddc9473a58b946068012721979a9aef9c3e1466ccbd8 AS chef
+FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.24@sha256:315132933502dc191eeb673883ed3d8ea89828d03f614c60b4fd7c1044c24620 AS chef
 WORKDIR /app
 
 # -----------------------------------------------------------------------------
