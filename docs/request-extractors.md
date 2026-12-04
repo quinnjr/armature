@@ -35,7 +35,7 @@ Request extractors are included in `armature-core`, so they need no feature flag
 
 ```toml
 [dependencies]
-armature = { package = "armature-framework", version = "0.9" }
+armature = { package = "armature-framework", version = "0.10" }
 ```
 
 Or use directly:

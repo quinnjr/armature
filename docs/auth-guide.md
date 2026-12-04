@@ -36,7 +36,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-armature = { package = "armature-framework", version = "0.9", features = ["auth"] }
+armature = { package = "armature-framework", version = "0.10", features = ["auth"] }
 ```
 
 The `auth` feature automatically includes `armature-jwt`.
