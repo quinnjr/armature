@@ -131,25 +131,25 @@ name = "armature"
 path = "src/lib.rs"
 
 [dependencies]
-armature-core = { path = "armature-core", version = "0.12" }
-armature-proc-macro = { path = "armature-proc-macro", version = "0.6" }
-armature-graphql = { path = "armature-graphql", version = "0.8", optional = true }
-armature-config = { path = "armature-config", version = "0.7", optional = true }
-armature-jwt = { path = "armature-jwt", version = "0.6", optional = true }
-armature-auth = { path = "armature-auth", version = "0.6", optional = true }
-armature-testing = { path = "armature-testing", version = "0.7", optional = true }
-armature-validation = { path = "armature-validation", version = "0.7", optional = true }
-armature-openapi = { path = "armature-openapi", version = "0.6", optional = true }
-armature-cache = { path = "armature-cache", version = "0.5", optional = true }
-armature-cron = { path = "armature-cron", version = "0.7", optional = true }
-armature-queue = { path = "armature-queue", version = "0.8", optional = true }
-armature-opentelemetry = { path = "armature-opentelemetry", version = "0.7", optional = true }
-armature-security = { path = "armature-security", version = "0.6", optional = true }
-armature-acme = { path = "armature-acme", version = "0.6", optional = true }
-armature-ratelimit = { path = "armature-ratelimit", version = "0.7", optional = true }
-armature-compression = { path = "armature-compression", version = "0.6", optional = true }
-armature-webhooks = { path = "armature-webhooks", version = "0.7", optional = true }
-armature-messaging = { path = "armature-messaging", version = "0.6", optional = true }
+armature-core = { path = "armature-core", version = "0.14" }
+armature-proc-macro = { path = "armature-proc-macro", version = "0.8" }
+armature-graphql = { path = "armature-graphql", version = "0.9", optional = true }
+armature-config = { path = "armature-config", version = "0.8", optional = true }
+armature-jwt = { path = "armature-jwt", version = "0.7", optional = true }
+armature-auth = { path = "armature-auth", version = "0.7", optional = true }
+armature-testing = { path = "armature-testing", version = "0.8", optional = true }
+armature-validation = { path = "armature-validation", version = "0.9", optional = true }
+armature-openapi = { path = "armature-openapi", version = "0.7", optional = true }
+armature-cache = { path = "armature-cache", version = "0.6", optional = true }
+armature-cron = { path = "armature-cron", version = "0.8", optional = true }
+armature-queue = { path = "armature-queue", version = "0.9", optional = true }
+armature-opentelemetry = { path = "armature-opentelemetry", version = "0.8", optional = true }
+armature-security = { path = "armature-security", version = "0.7", optional = true }
+armature-acme = { path = "armature-acme", version = "0.7", optional = true }
+armature-ratelimit = { path = "armature-ratelimit", version = "0.8", optional = true }
+armature-compression = { path = "armature-compression", version = "0.7", optional = true }
+armature-webhooks = { path = "armature-webhooks", version = "0.8", optional = true }
+armature-messaging = { path = "armature-messaging", version = "0.8", optional = true }
 
 # Re-export core functionality
 tokio = { version = "1.53", features = ["rt", "rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "signal"] }
@@ -240,7 +240,6 @@ version = "0.3"
 optional = true
 
 [dev-dependencies]
-tokio-test = "0.4"
 # Needed by graphql examples: async-graphql's derive macros emit absolute
 # `::async_graphql` paths, so the crate must be directly nameable here.
 async-graphql = "7.2"
@@ -248,8 +247,8 @@ criterion = { version = "0.8", features = ["html_reports", "async_tokio"] }
 regex = "1.13"
 # Needed by macro_utils_example: it exercises the declarative macros from
 # armature-macros and the proc macros from armature-macros-utils directly.
-armature-macros = { path = "armature-macros", version = "0.6" }
-armature-macros-utils = { path = "armature-macros-utils", version = "0.5" }
+armature-macros = { path = "armature-macros", version = "0.7" }
+armature-macros-utils = { path = "armature-macros-utils", version = "0.6" }
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 rand = "0.10"
 reqwest = { version = "0.13", features = ["json"] }
@@ -401,20 +400,8 @@ path = "armature-distributed"
 [dev-dependencies.armature-discovery]
 path = "armature-discovery"
 
-[dev-dependencies.armature-tenancy]
-path = "armature-tenancy"
-
-[dev-dependencies.armature-features]
-path = "armature-features"
-
 [dev-dependencies.armature-auth]
 path = "armature-auth"
-
-[dev-dependencies.armature-storage]
-path = "armature-storage"
-
-[dev-dependencies.armature-http-client]
-path = "armature-http-client"
 
 [dev-dependencies.armature-ferron]
 path = "armature-ferron"
@@ -431,33 +418,15 @@ path = "armature-websocket"
 [dev-dependencies.fastrand]
 version = "2.5"
 
-[dev-dependencies.jsonwebtoken]
-version = "11.0"
-# aws-lc backend, matching armature-jwt: the `rust_crypto` backend pulls `rsa`
-# (RUSTSEC-2023-0071, Marvin timing side channel; no fixed release).
-features = ["aws_lc_rs"]
-
 [dev-dependencies.handlebars]
 version = "6.4"
 
 [dev-dependencies.bytes]
 version = "1.12"
 
-# Database ORMs for examples - using rustls instead of native-tls to avoid openssl
-[dev-dependencies.sqlx]
-version = "0.9"
-features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "chrono"]
-
-[dev-dependencies.diesel]
-version = "2.3"
-features = ["postgres", "r2d2", "chrono"]
-
-[dev-dependencies.sea-orm]
-version = "2.0"
-features = ["sqlx-postgres", "runtime-tokio-rustls", "macros"]
-
-[dev-dependencies.chrono]
-version = "0.4"
+[dev-dependencies.time]
+version = "0.3.47"
+features = ["formatting"]
 
 [dev-dependencies.uuid]
 version = "1.26"
