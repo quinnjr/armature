@@ -206,7 +206,7 @@ config = ["armature-config"]
 jwt = ["armature-jwt"]
 auth = ["armature-auth", "armature-jwt"]
 # SAML authentication - requires openssl and xmlsec1 system libraries
-# Ubuntu/Debian: apt-get install libxml2-dev libxmlsec1-dev libxmlsec1-openssl
+# Ubuntu/Debian: apt-get install libxml2-dev libxmlsec1-dev
 # macOS: brew install libxmlsec1
 saml = ["armature-auth/saml"]
 testing = ["armature-testing"]

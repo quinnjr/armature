@@ -12,7 +12,7 @@ Armature is a type-safe HTTP framework for Rust inspired by Angular and NestJS. 
 # Build (without SAML — use this by default)
 cargo build --features full
 
-# Build (with SAML — requires libxml2-dev, libxmlsec1-dev, libxmlsec1-openssl)
+# Build (with SAML — requires libxml2-dev and libxmlsec1-dev)
 cargo build --features full-with-saml
 
 # Run all tests
