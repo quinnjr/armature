@@ -66,7 +66,8 @@ waiting for each dependency to reach the index before tagging its dependents.
 
 crates.io only accepts the exchange for a crate that trusts its repository's
 `release.yml` in the `crates-io` environment. To create that publisher for
-every crate, run this from a checkout with the submodules initialised:
+every crate, run this with the submodules initialised (a git worktree has none
+checked out, so pass `--root` pointing at a checkout that does):
 
 ```bash
 git submodule update --init

@@ -23,6 +23,9 @@
 # Options:
 #   --dry-run         Show what would change; send only read requests
 #   --crate NAME      Only this crate (can be repeated)
+#   --root DIR        Workspace checkout to read the crates from (default: the
+#                     one holding this script; a git worktree has no
+#                     submodules checked out, so point it at one that does)
 #   --trustpub-only   Also set the crate to accept only Trusted Publishing,
 #                     which makes token-based `cargo publish` (and therefore
 #                     scripts/publish.sh) fail for it
@@ -50,6 +53,7 @@ ROOT_PACKAGE="armature-framework"
 DRY_RUN=false
 TRUSTPUB_ONLY=false
 ONLY_CRATES=()
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 show_help() {
     awk 'NR > 4 && /^# =====/ { exit } NR > 4 { sub(/^# ?/, ""); print }' "$0"
@@ -65,6 +69,12 @@ while [[ $# -gt 0 ]]; do
                 exit 2
             fi
             ONLY_CRATES+=("$2"); shift 2 ;;
+        --root)
+            if [[ $# -lt 2 ]]; then
+                echo "--root needs a directory" >&2
+                exit 2
+            fi
+            ROOT="$(cd "$2" && pwd)"; shift 2 ;;
         --help|-h) show_help; exit 0 ;;
         *) echo "Unknown option: $1 (see --help)" >&2; exit 2 ;;
     esac
@@ -82,8 +92,6 @@ if [[ -z "${CRATES_IO_TOKEN:-}" ]]; then
     echo "error: set CRATES_IO_TOKEN" >&2
     exit 1
 fi
-
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # name<TAB>owner<TAB>repo for every publishable member, taken from each
 # crate's own `repository` URL so the publisher matches where it releases from.
@@ -103,12 +111,17 @@ api() {
     # The token goes in through a header file on stdin, so it never appears
     # in the process list.
     local args=(-sS -X "$method" -A "$USER_AGENT" -H "Accept: application/json"
-        -H @- -w '\n%{http_code}')
+        -H @- -w '\n%{http_code}' --retry 3 --retry-connrefused)
     if [[ -n "$data" ]]; then
         args+=(-H "Content-Type: application/json" --data "$data")
     fi
     local out
-    out="$(printf 'Authorization: %s\n' "$CRATES_IO_TOKEN" | curl "${args[@]}" "$API$path")"
+    # A network failure fails only this crate, not the whole run.
+    if ! out="$(printf 'Authorization: %s\n' "$CRATES_IO_TOKEN" | curl "${args[@]}" "$API$path")"; then
+        HTTP_CODE="000"
+        BODY="request failed (network)"
+        return 0
+    fi
     HTTP_CODE="${out##*$'\n'}"
     BODY="${out%$'\n'*}"
 }
