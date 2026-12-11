@@ -5,6 +5,7 @@ Guide for publishing Armature crates to crates.io.
 ## Table of Contents
 
 - [Overview](#overview)
+- [Trusted Publishing (Member Crates)](#trusted-publishing-member-crates)
 - [Prerequisites](#prerequisites)
 - [Publishing Scripts](#publishing-scripts)
 - [Publish Order](#publish-order)
@@ -27,9 +28,62 @@ nothing has to be rewritten before publishing.
 
 `scripts/publish.sh` publishes every crate in dependency order.
 
-Publishing is **manual only**: it runs from a maintainer's machine, never from
-CI. Keeping the registry token out of CI means no third-party action, cached
-build directory, or dependency build script executed in CI can ever read it.
+`scripts/publish.sh` is manual only: it runs from a maintainer's machine, never
+from CI, so its long-lived registry token never reaches CI. Each member crate
+also has its own release workflow that publishes it from its own repository
+with no stored token at all; see [Trusted Publishing](#trusted-publishing-member-crates).
+
+---
+
+## Trusted Publishing (Member Crates)
+
+Every member crate (`armature-core`, `armature-proc-macro`, ...) lives in its
+own repository and publishes itself from that repository's
+`.github/workflows/release.yml` with crates.io
+[Trusted Publishing](https://crates.io/docs/trusted-publishing). No registry
+token is stored anywhere. The job runs in the `crates-io` environment and asks
+GitHub for an OIDC token. crates.io exchanges that token for a publish token
+that lasts about 30 minutes, and the job revokes it when it ends.
+
+### Releasing a member crate
+
+1. Bump `version` in the crate's `Cargo.toml` and record the change in its
+   `CHANGELOG.md` on a `release/<version>` branch.
+2. Merge the release PR into `main`.
+3. Tag the merge commit and push the tag:
+
+   ```bash
+   git tag v0.14.2 origin/main
+   git push origin v0.14.2
+   ```
+
+The workflow refuses a tag that doesn't match `Cargo.toml`'s version or isn't
+on `main`. If the version is already on crates.io, a re-run exits without
+publishing. Publish crates in dependency order (see [Publish Order](#publish-order)),
+waiting for each dependency to reach the index before tagging its dependents.
+
+### One-time setup on crates.io
+
+crates.io only accepts the exchange for a crate that trusts its repository's
+`release.yml` in the `crates-io` environment. To create that publisher for
+every crate, run this from a checkout with the submodules initialised:
+
+```bash
+git submodule update --init
+export CRATES_IO_TOKEN=...     # an owner's token; short expiry, revoke after
+./scripts/configure-trusted-publishing.sh --dry-run
+./scripts/configure-trusted-publishing.sh
+```
+
+The script is idempotent and never deletes existing publishers.
+`--trustpub-only` also sets each crate to accept Trusted Publishing only. After
+that, token-based `cargo publish` and `scripts/publish.sh` stop working for
+those crates.
+
+A crate's first-ever version can't use Trusted Publishing: a publisher can only
+be added to a crate that already exists. Publish a new crate once with a token
+(`./scripts/publish.sh --single <crate>`), then run the script for it with
+`--crate <crate>`.
 
 ---
 

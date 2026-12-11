@@ -26,10 +26,12 @@ jobs:
   # unreliable (frequent transient network failures from the sheer number of
   # uploads).
   #
-  # Publishing to crates.io is deliberately NOT done here: it runs manually from
-  # a maintainer machine via scripts/publish.sh. Keeping the registry token out
-  # of CI means no third-party action, cached `target/`, or dependency build
-  # script executed in CI can ever see it.
+  # Publishing armature-framework to crates.io is deliberately NOT done here:
+  # it runs manually from a maintainer machine via scripts/publish.sh. Keeping
+  # the registry token out of CI means no third-party action, cached `target/`,
+  # or dependency build script executed in CI can ever see it. Member crates
+  # publish from their own repositories with Trusted Publishing (OIDC, no
+  # stored token); see docs/publishing-guide.md.
   # ============================================================================
 
   release:
