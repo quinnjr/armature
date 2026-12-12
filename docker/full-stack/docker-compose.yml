@@ -200,7 +200,7 @@ services:
   # RabbitMQ (Message Queue)
   # ============================================
   rabbitmq:
-    image: rabbitmq:4.1.8-management-alpine@sha256:72b92455b387f14d44efa3b9b4553bae3d8d82cd515376712ae08d67fc9a7b0d
+    image: rabbitmq:4.4.0-management-alpine@sha256:5a0b568efe25b2f0f3bf22a63151aa78a74daea6bf821432010f776bc3050978
     environment:
       RABBITMQ_DEFAULT_USER: armature
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env (openssl rand -hex 32)}
