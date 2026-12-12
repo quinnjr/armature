@@ -1,9 +1,9 @@
 # Armature Framework security contact (RFC 9116)
 #
 # Placement note: RFC 9116 section 3 expects this file at the host root,
-# https://quinnjr.github.io/.well-known/security.txt. This site is a GitHub
+# https://armature-framework.github.io/.well-known/security.txt. This site is a GitHub
 # Pages *project* site served under /armature/, and this repository cannot
-# publish files at the host root (that belongs to the quinnjr.github.io user
+# publish files at the host root (that belongs to the armature-framework.github.io org
 # site). The file is therefore served at the Canonical URI below; scanners
 # that only check the host root will not find it, so the same contact is also
 # given in the repository's security policy (Policy, below).
@@ -17,8 +17,8 @@
 # If a key is published again, ship it with the site under /.well-known/ and
 # reference it here so it can't silently go dead.
 
-Contact: https://github.com/quinnjr/armature/security/advisories/new
+Contact: https://github.com/armature-framework/armature/security/advisories/new
 Expires: 2027-10-17T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://quinnjr.github.io/armature/.well-known/security.txt
-Policy: https://github.com/quinnjr/armature/security/policy
+Canonical: https://armature-framework.github.io/armature/.well-known/security.txt
+Policy: https://github.com/armature-framework/armature/security/policy

@@ -60,7 +60,7 @@ const {
   ogType = 'website',
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://quinnjr.github.io');
+const site = Astro.site ?? new URL('https://armature-framework.github.io');
 const canonical = new URL(canonicalPath ? url(canonicalPath) : Astro.url.pathname, site).href;
 const ogImage = absolute('/og-image.png', site);
 

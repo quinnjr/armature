@@ -3,18 +3,18 @@
  *
  * Absolute URLs are built here rather than hardcoded so the canonical, the
  * JSON-LD `@id`s, and the sitemap cannot disagree — they previously did, with
- * `https://quinnjr.github.io/armature/` literal in the schemas while the
+ * `https://armature-framework.github.io/armature/` literal in the schemas while the
  * canonical was derived from `Astro.site` plus the configured base.
  */
 import { url } from './url';
 
 /** Origin the production site is served from. Mirrors `site` in astro.config.mjs. */
-export const SITE_ORIGIN = 'https://quinnjr.github.io';
+export const SITE_ORIGIN = 'https://armature-framework.github.io';
 
 export const SITE_NAME = 'Armature Framework';
 export const AUTHOR_NAME = 'Joseph R. Quinn';
 export const AUTHOR_URL = 'https://github.com/quinnjr';
-export const REPO_URL = 'https://github.com/quinnjr/armature';
+export const REPO_URL = 'https://github.com/armature-framework/armature';
 
 /**
  * Absolute URL for a site-absolute path (base prefix applied).
