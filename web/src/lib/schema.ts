@@ -24,9 +24,9 @@ export const SOFTWARE_APPLICATION_SCHEMA = JSON.stringify({
   },
   description:
     'Armature is a batteries-included, enterprise-grade web framework for Rust inspired by NestJS and Angular. Features dependency injection, decorators, middleware, JWT/OAuth2/SAML authentication, validation, caching, job queues, GraphQL, and 150+ enterprise features.',
-  url: 'https://quinnjr.github.io/armature/',
+  url: 'https://armature-framework.github.io/armature/',
   softwareVersion: FRAMEWORK_VERSION,
-  releaseNotes: 'https://github.com/quinnjr/armature/releases',
+  releaseNotes: 'https://github.com/armature-framework/armature/releases',
   license: 'https://opensource.org/licenses/Apache-2.0',
   author: {
     '@type': 'Person',
@@ -39,10 +39,10 @@ export const SOFTWARE_APPLICATION_SCHEMA = JSON.stringify({
     name: 'Joseph Quinn',
     url: 'https://github.com/quinnjr',
   },
-  codeRepository: 'https://github.com/quinnjr/armature',
+  codeRepository: 'https://github.com/armature-framework/armature',
   downloadUrl: 'https://crates.io/crates/armature-framework',
-  installUrl: 'https://quinnjr.github.io/armature/getting-started',
-  softwareHelp: 'https://quinnjr.github.io/armature/docs',
+  installUrl: 'https://armature-framework.github.io/armature/getting-started',
+  softwareHelp: 'https://armature-framework.github.io/armature/docs',
   programmingModel: 'Async/Await',
   runtimePlatform: `Tokio, Rust ${RUST_EDITION} edition (MSRV ${MSRV})`,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -83,7 +83,7 @@ export const SOFTWARE_APPLICATION_SCHEMA = JSON.stringify({
     'Push Notifications (Web Push, FCM, APNS)',
     'Security Headers (CSP, HSTS, CORS)',
   ],
-  sameAs: ['https://github.com/quinnjr/armature', 'https://crates.io/crates/armature-framework'],
+  sameAs: ['https://github.com/armature-framework/armature', 'https://crates.io/crates/armature-framework'],
 });
 
 export const ORGANIZATION_SCHEMA = JSON.stringify({
@@ -91,7 +91,7 @@ export const ORGANIZATION_SCHEMA = JSON.stringify({
   '@type': 'Organization',
   name: 'Joseph Quinn',
   url: 'https://github.com/quinnjr',
-  logo: 'https://quinnjr.github.io/armature/assets/armature-logo.svg',
+  logo: 'https://armature-framework.github.io/armature/assets/armature-logo.svg',
   sameAs: ['https://github.com/quinnjr'],
 });
 
@@ -99,7 +99,7 @@ export const WEBSITE_SCHEMA = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Armature Framework',
-  url: 'https://quinnjr.github.io/armature/',
+  url: 'https://armature-framework.github.io/armature/',
   // No `SearchAction`: the sitelinks searchbox requires a working search
   // endpoint, and `/docs?q=` is not one — the docs index ignores the parameter.
   // Declaring the action anyway asks Google to send users to a URL that does

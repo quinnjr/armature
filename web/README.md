@@ -156,7 +156,7 @@ Output will be in `dist/`.
 The site is configured for automatic deployment via GitHub Actions (`.github/workflows/docs.yml`).
 The `build:gh-pages` script sets the `/armature` base path.
 
-Live site: https://quinnjr.github.io/armature/
+Live site: https://armature-framework.github.io/armature/
 
 ## Browser Support
 

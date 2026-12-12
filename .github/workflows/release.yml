@@ -49,7 +49,7 @@ jobs:
           cat > release-notes.md <<NOTES
           # Armature ${TAG}
 
-          See the [CHANGELOG](https://github.com/quinnjr/armature/blob/main/CHANGELOG.md) and each crate's own CHANGELOG.md for details.
+          See the [CHANGELOG](https://github.com/armature-framework/armature/blob/main/CHANGELOG.md) and each crate's own CHANGELOG.md for details.
 
           ## Installation
 

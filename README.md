@@ -622,7 +622,7 @@ MIT
 
 ## Documentation
 
-🌐 **Live Documentation Website**: [https://quinnjr.github.io/armature/](https://quinnjr.github.io/armature/)
+🌐 **Live Documentation Website**: [https://armature-framework.github.io/armature/](https://armature-framework.github.io/armature/)
 
 Comprehensive documentation is available in the [`docs/`](docs/) directory:
 

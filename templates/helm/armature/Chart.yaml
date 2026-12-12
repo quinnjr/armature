@@ -12,9 +12,9 @@ keywords:
 maintainers:
   - name: Joseph R. Quinn
     url: https://github.com/quinnjr
-home: https://quinnjr.github.io/armature/
+home: https://armature-framework.github.io/armature/
 sources:
-  - https://github.com/quinnjr/armature
+  - https://github.com/armature-framework/armature
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/license: Apache-2.0

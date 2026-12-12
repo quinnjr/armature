@@ -5,7 +5,7 @@
 
 set -e
 
-REPO="quinnjr/armature"
+REPO="armature-framework/armature"
 
 echo "Creating GitHub issues for high-priority TODOs..."
 echo "Repository: $REPO"

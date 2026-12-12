@@ -56,7 +56,7 @@ const DATE_BY_PATH = new Map(
 // File output + no trailing slash preserves the pre-Astro URL contract
 // (/armature/docs/auth-guide, exact, no redirect) on GitHub Pages.
 export default defineConfig({
-  site: 'https://quinnjr.github.io',
+  site: 'https://armature-framework.github.io',
   base: process.env.ASTRO_BASE ?? '/',
   trailingSlash: 'never',
   build: {

@@ -74,7 +74,7 @@ SKIP_CRATES=()
 CRATES_IO_API="https://crates.io/api/v1/crates"
 # crates.io's API access policy (https://crates.io/data-access) requires a
 # descriptive User-Agent that includes a way to contact the operator.
-USER_AGENT="armature-publish-script/1.0 (+https://github.com/quinnjr/armature)"
+USER_AGENT="armature-publish-script/1.0 (+https://github.com/armature-framework/armature)"
 
 # Rate limiting configuration
 PUBLISH_DELAY=60         # Delay between publishes (seconds) — matches

@@ -155,7 +155,7 @@ async fn main() {
 cargo install oha
 
 # Clone Armature
-git clone --recurse-submodules https://github.com/quinnjr/armature
+git clone --recurse-submodules https://github.com/armature-framework/armature
 cd armature
 
 # Build servers

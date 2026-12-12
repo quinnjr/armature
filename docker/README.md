@@ -114,7 +114,7 @@ docker compose up -d
 
 ```bash
 # Clone the repository
-git clone https://github.com/quinnjr/armature
+git clone https://github.com/armature-framework/armature
 cd armature/docker/development
 
 # Provide credentials, then start services
