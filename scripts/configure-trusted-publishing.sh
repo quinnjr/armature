@@ -9,7 +9,7 @@
 # accepts that exchange only for a crate that has a matching GitHub Trusted
 # Publisher. This script creates that publisher for each crate:
 #
-#   owner        quinnjr (from the crate's `repository` URL)
+#   owner        armature-framework (from the crate's `repository` URL)
 #   repository   the crate's own repository (from its `repository` URL)
 #   workflow     release.yml
 #   environment  crates-io
@@ -43,7 +43,7 @@
 set -euo pipefail
 
 API="https://crates.io/api/v1"
-USER_AGENT="armature-trusted-publishing-script/1.0 (+https://github.com/quinnjr/armature)"
+USER_AGENT="armature-trusted-publishing-script/1.0 (+https://github.com/armature-framework/armature)"
 WORKFLOW="release.yml"
 ENVIRONMENT="crates-io"
 # The workspace root is published by scripts/publish.sh, not by a per-repo
@@ -168,8 +168,12 @@ for line in "${CRATES[@]}"; do
                   and (.repository_name | ascii_downcase) == ($r | ascii_downcase)
                   and .workflow_filename == $w
                   and (.environment // "") == $e)] | length' <<<"$BODY")"
-    others="$(jq -r --arg r "$repo" '
-        [.github_configs[] | select(.repository_name != $r or .workflow_filename != "release.yml")
+    others="$(jq -r --arg o "$owner" --arg r "$repo" --arg w "$WORKFLOW" --arg e "$ENVIRONMENT" '
+        [.github_configs[]
+         | select(((.repository_owner | ascii_downcase) == ($o | ascii_downcase)
+                   and (.repository_name | ascii_downcase) == ($r | ascii_downcase)
+                   and .workflow_filename == $w
+                   and (.environment // "") == $e) | not)
          | "\(.repository_owner)/\(.repository_name) \(.workflow_filename) env=\(.environment // "-")"]
         | join("; ")' <<<"$BODY")"
     if [[ -n "$others" ]]; then
