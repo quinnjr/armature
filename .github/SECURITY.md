@@ -32,7 +32,7 @@ discussions, or pull requests.**
 Report privately through **GitHub private vulnerability reporting**:
 [open a draft security advisory](https://github.com/quinnjr/armature/security/advisories/new).
 For a vulnerability in a single crate you may also use that crate's own
-repository (`https://github.com/quinnjr/armature-<name>/security/advisories/new`).
+repository (`https://github.com/armature-framework/armature-<name>/security/advisories/new`).
 The report stays visible only to you and the maintainers until a fix is published.
 
 The same contact is published in machine-readable form (RFC 9116) at
