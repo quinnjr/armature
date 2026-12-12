@@ -30,13 +30,13 @@ not be exposed to a network.
 discussions, or pull requests.**
 
 Report privately through **GitHub private vulnerability reporting**:
-[open a draft security advisory](https://github.com/quinnjr/armature/security/advisories/new).
+[open a draft security advisory](https://github.com/armature-framework/armature/security/advisories/new).
 For a vulnerability in a single crate you may also use that crate's own
 repository (`https://github.com/armature-framework/armature-<name>/security/advisories/new`).
 The report stays visible only to you and the maintainers until a fix is published.
 
 The same contact is published in machine-readable form (RFC 9116) at
-<https://quinnjr.github.io/armature/.well-known/security.txt>. The documentation
+<https://armature-framework.github.io/armature/.well-known/security.txt>. The documentation
 site is a GitHub Pages project site, so the file lives under `/armature/`
 rather than at the host root, where some scanners look for it.
 
@@ -198,8 +198,8 @@ We actively monitor our dependencies for security vulnerabilities using:
 
 For security-related questions or concerns, contact:
 
-- **Security Reports**: Via [GitHub Security Advisories](https://github.com/quinnjr/armature/security/advisories/new) (email [quinn.josephr@proton.me](mailto:quinn.josephr@proton.me) only if you cannot use GitHub)
-- **General Questions**: Open a [GitHub Issue](https://github.com/quinnjr/armature/issues)
+- **Security Reports**: Via [GitHub Security Advisories](https://github.com/armature-framework/armature/security/advisories/new) (email [quinn.josephr@proton.me](mailto:quinn.josephr@proton.me) only if you cannot use GitHub)
+- **General Questions**: Open a [GitHub Issue](https://github.com/armature-framework/armature/issues)
 - **Maintainer**: Joseph Quinn
 
 ### Attribution

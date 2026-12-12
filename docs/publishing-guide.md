@@ -56,7 +56,7 @@ name = "armature-xxx"
 version = "0.1.0"
 license = "Apache-2.0"
 description = "Description of this crate"
-repository = "https://github.com/quinnjr/armature"
+repository = "https://github.com/armature-framework/armature"
 ```
 
 ### 3. Check Readiness

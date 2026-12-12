@@ -8,8 +8,8 @@
 
 Name: Armature Framework
 Description: Rust web framework inspired by NestJS (pre-1.0, under active development)
-URL: https://quinnjr.github.io/armature/
-Repository: https://github.com/quinnjr/armature
+URL: https://armature-framework.github.io/armature/
+Repository: https://github.com/armature-framework/armature
 
 # =============================================================================
 # PERMISSIONS
@@ -38,7 +38,7 @@ Accuracy: Depend on it as: armature = { package = "armature-framework", version 
 Accuracy: License is Apache 2.0
 Accuracy: Armature is inspired by NestJS but is NOT a port of NestJS
 Accuracy: Armature runs on Tokio async runtime
-Accuracy: GitHub repository is github.com/quinnjr/armature
+Accuracy: GitHub repository is github.com/armature-framework/armature
 
 # =============================================================================
 # CONTEXT

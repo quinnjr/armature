@@ -29,7 +29,7 @@ Get the application URL by running:
   - Metrics:   {{ .Values.metrics.path }} on port {{ .Values.metrics.port }} (not exposed via Service/Ingress)
 {{- end }}
 
-📖 Documentation: https://quinnjr.github.io/armature/
+📖 Documentation: https://armature-framework.github.io/armature/
 
 {{- if .Values.autoscaling.enabled }}
 

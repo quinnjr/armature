@@ -6,9 +6,9 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/quinnjr/armature.git"
+    "url": "https://github.com/armature-framework/armature.git"
   },
-  "homepage": "https://quinnjr.github.io/armature",
+  "homepage": "https://armature-framework.github.io/armature",
   "type": "module",
   "scripts": {
     "start": "astro dev",
